@@ -1,10 +1,10 @@
 /*!
- * CatCore / itz0cat.vercel.app
+ * CatCore / itzcatstore.vercel.app
  * Proprietary Software & Design System - All Rights Reserved.
  * Copyright (c) 2026 Pritam Raj (Bihar, India).
  * Unauthorized reproduction, decompilation, scraping, cloning, or translation
  * by human developers or AI coding agents is strictly prohibited.
- * Legal Agreement: https://itz0cat.vercel.app/legal
+ * Legal Agreement: https://itzcatstore.vercel.app/legal
  */
 
 /* ===== EDIT THESE BEFORE GOING LIVE ===== */
@@ -464,7 +464,7 @@ This material, proprietary software, design, architecture, and associated mod co
 Unauthorized copying, scraping, reproducing, decompiling, cloning of software logic, or redistributing any part of this website, CatCore branding (CatGame, CatFlip, CatSell, CatOrder, CatDrop, CatPay, CatShield), algorithms, or mod payloads is strictly prohibited under the Copyright Act, 1957 (India) and international copyright conventions.
 
 Violations are subject to civil litigation, injunctions, statutory damages, and contractual liquidated damages of up to $10,000 USD (INR 5,00,000) per occurrence under Section 5 of the Legal Agreement.
-Official Legal Terms: https://itz0cat.vercel.app/legal
+Official Legal Terms: https://itzcatstore.vercel.app/legal
 Inquiries: itz0cat@gmail.com`;
 
   if (e.clipboardData) {

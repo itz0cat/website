@@ -23,4 +23,4 @@ Disallow: /
 Disallow: /private/
 Disallow: /api/
 
-Sitemap: https://itz0cat.vercel.app/sitemap.xml
+Sitemap: https://itzcatstore.vercel.app/sitemap.xml

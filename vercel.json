@@ -6,6 +6,7 @@
   "functions": {
     "api/download.js": { "maxDuration": 60, "includeFiles": "private/jars/**" },
     "api/*.js": { "maxDuration": 60 },
+    "api/skellybot/*.js": { "maxDuration": 30 },
     "api/auth/*.js": { "maxDuration": 30 }
   },
   "headers": [

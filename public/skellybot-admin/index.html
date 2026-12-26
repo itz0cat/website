@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkellyBot Admin | Made by itz0cat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7ff;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #6495ED;
+      --accent-dark: #4176d9;
+      --danger: #ef4444;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --border: 2px solid #0f172a;
+      --shadow: 3px 3px 0 #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    h1, h2, h3 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; margin: 0; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface); border: var(--border); box-shadow: var(--shadow);
+      border-radius: 14px; padding: 14px 18px; margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--accent);
+      border: var(--border); display: grid; place-items: center; color: #fff;
+    }
+    .tag {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: #e0ebff; border: 1.5px solid var(--ink); color: var(--ink);
+    }
+    .card {
+      background: var(--surface); border: var(--border); box-shadow: var(--shadow);
+      border-radius: 14px; padding: 18px; margin-bottom: 16px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--muted); text-transform: uppercase; }
+    input, select {
+      width: 100%; padding: 10px 12px; border: var(--border); border-radius: 10px;
+      font: inherit; background: #fff; color: var(--ink);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border: var(--border); border-radius: 10px;
+      box-shadow: 2px 2px 0 var(--ink); font: inherit; font-weight: 700;
+      cursor: pointer; background: var(--accent); color: #fff; transition: transform .08s;
+    }
+    .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.secondary { background: #fff; color: var(--ink); }
+    .btn.danger { background: var(--danger); color: #fff; }
+    .btn.warn { background: var(--warn); color: var(--ink); }
+    .btn.sm { padding: 6px 10px; font-size: 12px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .key-item {
+      border: var(--border); border-radius: 12px; padding: 14px; margin-top: 10px;
+      background: #fafcff; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    .key-code {
+      font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 700; font-size: 14px;
+      background: #e0ebff; padding: 4px 8px; border-radius: 6px; border: 1.5px solid var(--ink);
+    }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; border: 1.5px solid var(--ink); text-transform: uppercase;
+    }
+    .pill.active { background: #d1fae5; }
+    .pill.paused { background: #fef3c7; }
+    .pill.kill { background: #fee2e2; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .hidden { display: none; }
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; background: var(--ink); color: #fff;
+      padding: 10px 16px; border-radius: 10px; font-weight: 600; z-index: 99;
+    }
+    footer { text-align: center; margin-top: 28px; color: var(--muted); font-size: 13px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <rect x="4" y="4" width="16" height="14" rx="4"></rect>
+            <circle cx="9.5" cy="11" r="1.5" fill="currentColor"></circle>
+            <circle cx="14.5" cy="11" r="1.5" fill="currentColor"></circle>
+            <path d="M9 18v2M12 18v2M15 18v2"></path>
+          </svg>
+        </div>
+        <div>
+          <h2>SkellyBot Admin</h2>
+          <div class="muted">License &amp; Killswitch Control Panel</div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="tag">CatLabs &middot; Made by itz0cat</span>
+        <button id="logoutBtn" class="btn secondary sm hidden" onclick="logout()">Lock</button>
+      </div>
+    </div>
+
+    <div id="authCard" class="card">
+      <h3 style="margin-bottom:8px;">Admin Authentication</h3>
+      <p class="muted" style="margin-top:0;">Enter your CatCore Admin Secret to manage SkellyBot keys (no SSO required).</p>
+      <div class="row">
+        <input id="secretInput" type="password" placeholder="CAT-ADMIN-SECRET-..." style="flex:1;min-width:220px;">
+        <button class="btn" onclick="unlock()">Unlock Panel</button>
+      </div>
+    </div>
+
+    <div id="panel" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+          <h3>Generate SkellyBot Key</h3>
+          <div class="row">
+            <button class="btn warn sm" onclick="toggleKillswitch(true)">Enable Killswitch</button>
+            <button class="btn secondary sm" onclick="toggleKillswitch(false)">Disable Killswitch</button>
+          </div>
+        </div>
+        <div class="grid">
+          <div>
+            <label>Owner / Label</label>
+            <input id="ownerInput" placeholder="@username or IGN">
+          </div>
+          <div>
+            <label>Discord ID (Optional)</label>
+            <input id="discordInput" placeholder="123456789012345678">
+          </div>
+          <div>
+            <label>Duration (Days)</label>
+            <input id="daysInput" type="number" value="30" min="1">
+          </div>
+          <div>
+            <label>Max Devices</label>
+            <input id="devicesInput" type="number" value="1" min="1" max="20">
+          </div>
+        </div>
+        <div class="row" style="margin-top:14px;">
+          <button class="btn" onclick="createKey()">Create SKELLYBOT Key</button>
+          <button class="btn secondary" onclick="loadKeys()">Refresh Keys</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <h3>Active Keys (<span id="keyCount">0</span>)</h3>
+          <input id="searchInput" placeholder="Filter owner or key..." style="max-width:240px;" oninput="renderKeys()">
+        </div>
+        <div id="keyList"></div>
+      </div>
+    </div>
+
+    <footer>SkellyBot License System &middot; CatLabs &middot; Made by itz0cat</footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const STORAGE_KEY = 'skellybot_admin_secret';
+    let keysCache = {};
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function secret() { return sessionStorage.getItem(STORAGE_KEY) || ''; }
+
+    async function api(method, body) {
+      const res = await fetch('/api/skellybot/admin', {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Secret': secret(),
+        },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+      return data;
+    }
+
+    async function unlock() {
+      const val = document.getElementById('secretInput').value.trim();
+      if (!val) return toast('Enter admin secret');
+      sessionStorage.setItem(STORAGE_KEY, val);
+      try {
+        await loadKeys();
+        document.getElementById('authCard').classList.add('hidden');
+        document.getElementById('panel').classList.remove('hidden');
+        document.getElementById('logoutBtn').classList.remove('hidden');
+      } catch (e) {
+        sessionStorage.removeItem(STORAGE_KEY);
+        toast(e.message);
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    async function loadKeys() {
+      const data = await api('GET');
+      keysCache = data.keys || {};
+      renderKeys();
+    }
+
+    function renderKeys() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const entries = Object.entries(keysCache).filter(([k, v]) => {
+        if (!q) return true;
+        return k.toLowerCase().includes(q) || String(v.owner || '').toLowerCase().includes(q);
+      });
+      document.getElementById('keyCount').textContent = entries.length;
+      const root = document.getElementById('keyList');
+      root.innerHTML = '';
+      if (!entries.length) {
+        root.innerHTML = '<p class="muted">No SkellyBot keys found yet.</p>';
+        return;
+      }
+      for (const [k, v] of entries) {
+        const status = String(v.status || 'ACTIVE').toUpperCase();
+        const cls = status === 'ACTIVE' ? 'active' : (status === 'KILL' || status === 'BURN' ? 'kill' : 'paused');
+        const devs = Array.isArray(v.registeredDevices) ? v.registeredDevices.length : 0;
+        const maxDev = v.maxDevices || 1;
+        const exp = v.expiresAt ? new Date(v.expiresAt).toLocaleDateString() : 'Never';
+        const div = document.createElement('div');
+        div.className = 'key-item';
+        div.innerHTML = `
+          <div>
+            <div class="row" style="margin-bottom:6px;">
+              <span class="key-code">${k}</span>
+              <span class="pill ${cls}">${status}</span>
+            </div>
+            <div class="muted">Owner: <strong>${v.owner || 'Customer'}</strong> &middot; Devices: ${devs}/${maxDev} &middot; Expires: ${exp}</div>
+          </div>
+          <div class="row">
+            <button class="btn secondary sm" onclick="copyText('${k}')">Copy</button>
+            <button class="btn secondary sm" onclick="keyAction('toggle','${k}')">Pause/Resume</button>
+            <button class="btn secondary sm" onclick="keyAction('reset','${k}')">Reset HWID</button>
+            <button class="btn warn sm" onclick="keyAction('burn','${k}')">Burn</button>
+            <button class="btn danger sm" onclick="keyAction('delete','${k}')">Delete</button>
+          </div>
+        `;
+        root.appendChild(div);
+      }
+    }
+
+    async function copyText(t) {
+      await navigator.clipboard.writeText(t);
+      toast('Copied ' + t);
+    }
+
+    async function createKey() {
+      try {
+        const out = await api('POST', {
+          action: 'create',
+          owner: document.getElementById('ownerInput').value.trim() || 'Customer',
+          discordId: document.getElementById('discordInput').value.trim() || null,
+          durationDays: Number(document.getElementById('daysInput').value) || 30,
+          maxDevices: Number(document.getElementById('devicesInput').value) || 1,
+          products: ['SKELLYBOT'],
+          tier: 'STANDARD',
+        });
+        toast('Created: ' + out.key);
+        await loadKeys();
+      } catch (e) { toast(e.message); }
+    }
+
+    async function keyAction(action, key) {
+      if ((action === 'delete' || action === 'burn') && !confirm(`Confirm ${action} for ${key}?`)) return;
+      try {
+        const out = await api('POST', { action, key });
+        toast(out.message || 'Done');
+        await loadKeys();
+      } catch (e) { toast(e.message); }
+    }
+
+    async function toggleKillswitch(enabled) {
+      try {
+        const out = await api('POST', { action: 'killswitch', enabled });
+        toast(out.message || 'Killswitch updated');
+      } catch (e) { toast(e.message); }
+    }
+
+    if (secret()) {
+      loadKeys().then(() => {
+        document.getElementById('authCard').classList.add('hidden');
+        document.getElementById('panel').classList.remove('hidden');
+        document.getElementById('logoutBtn').classList.remove('hidden');
+      }).catch(() => sessionStorage.removeItem(STORAGE_KEY));
+    }
+  </script>
+</body>
+</html>

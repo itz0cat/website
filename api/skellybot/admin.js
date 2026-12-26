@@ -1,0 +1,102 @@
+const crypto = require('crypto');
+
+function adminBaseUrl() {
+  return (process.env.CATCORE_API_URL || 'https://catcore-backend.onrender.com/api/v1/admin').replace(/\/$/, '');
+}
+
+function isAuthorized(req) {
+  const expected = process.env.CATCORE_ADMIN_TOKEN || '';
+  const provided = String(req.headers['x-admin-secret'] || '');
+  if (!expected || !provided) return false;
+  const a = Buffer.from(expected, 'utf8');
+  const b = Buffer.from(provided, 'utf8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+async function callAdmin(path, method = 'GET', body) {
+  const r = await fetch(adminBaseUrl() + path, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Admin-Secret': process.env.CATCORE_ADMIN_TOKEN || '',
+    },
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
+  const data = await r.json().catch(() => ({}));
+  return { status: r.status, ok: r.ok, data };
+}
+
+module.exports = async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'OPTIONS') return res.status(204).end();
+
+  if (!isAuthorized(req)) {
+    return res.status(401).json({ success: false, error: 'Unauthorized: invalid admin secret.' });
+  }
+
+  if (req.method === 'GET') {
+    const out = await callAdmin('/keys', 'GET');
+    if (!out.ok) return res.status(out.status).json(out.data);
+    const allKeys = out.data.keys || {};
+    const filtered = {};
+    for (const [k, v] of Object.entries(allKeys)) {
+      const prods = Array.isArray(v.products) ? v.products : [];
+      if (prods.includes('SKELLYBOT') || prods.includes('ALL')) {
+        filtered[k] = v;
+      }
+    }
+    return res.status(200).json({
+      success: true,
+      keys: filtered,
+      totalAllProducts: Object.keys(allKeys).length,
+    });
+  }
+
+  if (req.method !== 'POST') {
+    return res.status(405).json({ success: false, error: 'Method not allowed.' });
+  }
+
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const action = String(body.action || '').trim();
+
+  if (action === 'create') {
+    const products = Array.isArray(body.products) && body.products.length ? body.products : ['SKELLYBOT'];
+    const out = await callAdmin('/create-key', 'POST', {
+      tier: String(body.tier || 'STANDARD').toUpperCase(),
+      products,
+      owner: String(body.owner || 'Customer').trim(),
+      discordId: body.discordId ? String(body.discordId).trim() : null,
+      durationDays: Number(body.durationDays) || 30,
+      maxDevices: Number(body.maxDevices) || 1,
+    });
+    return res.status(out.status).json(out.data);
+  }
+
+  if (action === 'toggle') {
+    const out = await callAdmin('/toggle-key-status', 'POST', { key: body.key });
+    return res.status(out.status).json(out.data);
+  }
+
+  if (action === 'reset') {
+    const out = await callAdmin('/reset-key', 'POST', { key: body.key });
+    return res.status(out.status).json(out.data);
+  }
+
+  if (action === 'delete') {
+    const out = await callAdmin('/delete-key', 'POST', { key: body.key });
+    return res.status(out.status).json(out.data);
+  }
+
+  if (action === 'burn') {
+    const out = await callAdmin('/burn-key', 'POST', { key: body.key });
+    return res.status(out.status).json(out.data);
+  }
+
+  if (action === 'killswitch') {
+    const out = await callAdmin('/skellybot/killswitch', 'POST', { enabled: body.enabled });
+    return res.status(out.status).json(out.data);
+  }
+
+  return res.status(400).json({ success: false, error: 'Unknown action.' });
+};

@@ -98,5 +98,10 @@ module.exports = async function handler(req, res) {
     return res.status(out.status).json(out.data);
   }
 
+  if (action === 'set-trial-hours') {
+    const out = await callAdmin('/skellybot/trial-hours', 'POST', { hours: body.hours });
+    return res.status(out.status).json(out.data);
+  }
+
   return res.status(400).json({ success: false, error: 'Unknown action.' });
 };

@@ -5,7 +5,7 @@ function adminBaseUrl() {
 }
 
 function isAuthorized(req) {
-  const expected = process.env.CATCORE_ADMIN_TOKEN || '';
+  const expected = process.env.SKELLYBOT_ADMIN_SECRET || process.env.CATCORE_ADMIN_TOKEN || '';
   const provided = String(req.headers['x-admin-secret'] || '');
   if (!expected || !provided) return false;
   const a = Buffer.from(expected, 'utf8');

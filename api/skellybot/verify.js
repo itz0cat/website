@@ -23,7 +23,8 @@ module.exports = async function handler(req, res) {
 
   if (req.method === 'GET') {
     try {
-      const r = await fetch(`${base}/skellybot/version`);
+      const av = encodeURIComponent(String((req.query && req.query.appVersion) || ''));
+      const r = await fetch(`${base}/skellybot/version${av ? `?appVersion=${av}` : ''}`);
       const data = await r.json().catch(() => ({}));
       return res.status(r.status).json(data);
     } catch (err) {

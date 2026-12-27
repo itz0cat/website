@@ -52,7 +52,12 @@ const P = {
     pts: ['Works offline, no key or HWID', 'Reads MiniMessage and hex colors', 'Parses 10m, 1.5b and similar'],
     tiers: [
       { n: 'Standard', o: [50, .59], d: 'Lifetime license, all features, future updates.' },
-      { n: 'VIP', o: [80, .99], d: 'Standard plus a custom server profile and early beta builds.' }] }
+      { n: 'VIP', o: [80, .99], d: 'Standard plus a custom server profile and early beta builds.' }] },
+  skellybot: { logo: '/assets/skellybot-logo.svg', name: 'SkellyBot', chip: 'Android APK · CatLabs', blurb: 'Headless multi-profile Minecraft bot manager for Android with TrueColor console, Auto Order/Shop/Spawner/CF macros, and proxy support.',
+    pts: ['Multi-profile worker runner (no MC client needed)', 'TrueColor ANSI console, Share & Fullscreen logs', 'BASIC & GOLD tiers — order key on Discord'],
+    discordOrder: true,
+    tiers: [
+      { n: 'Basic', m: [0, 0], d: 'Order directly on our Discord server (dsc.gg/itz0cat).' }] }
 };
 
 /* ---------- helpers ---------- */
@@ -162,6 +167,15 @@ if ($('#pay')) {
 
   if ($('#products')) {
     $('#products').innerHTML = Object.entries(P).map(([k, p]) => {
+      if (p.discordOrder) {
+        return `<article class="card">
+          <div class="chead"><img class="plogo" src="${p.logo}" alt=""><div><h3>${p.name}</h3><span class="chip">${p.chip}</span></div></div>
+          <p>${p.blurb}</p>
+          <ul>${p.pts.map(x => `<li>${x}</li>`).join('')}</ul>
+          <div class="price">Order via Discord</div>
+          <div class="btnrow"><a href="https://dsc.gg/itz0cat" target="_blank" rel="noopener" class="btn">Order on Discord</a><a href="/store/${k}" class="btn alt sm">Details</a></div>
+        </article>`;
+      }
       const t = p.tiers[0], first = t.o || (t.w ? t.w : t.m);
       const unit = t.o ? '' : (t.w ? ' <small>/ week</small>' : ' <small>/ month</small>');
       return `<article class="card">
